@@ -1,0 +1,156 @@
+version: "v0.4"
+
+project:
+  name: "Hibbard's 1961 bounds on terminal state experiments"
+  description: >-
+    A Lean 4 formalization of the results of Thomas N. Hibbard's 1961 paper on finding
+    the present state of a sequential machine from its outputs. For distinguished
+    machines with n states, started in an unknown state of a known set of k states
+    (1 < k <= n), the largest length that a shortest experiment can need is
+    (2n - k)(k - 1)/2 (Theorem 1). For machines whose output depends only on the state
+    it is (2n - k)(k - 1)/2 - (k - 2) (Theorem 2). Both values are the same for uniform
+    experiments (homing sequences), in which all inputs are fixed in advance. Also
+    proved are the paper's Lemmas 1, 4 and 5 and its remark that condition (i) alone
+    forces the length for the extremal machine of Theorem 1.
+  authors:
+    - "Thomas Nathaniel Hibbard (son of the paper's author)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thomas Nathaniel Hibbard (son of the paper's author)"
+
+classification:
+  arxiv: ["cs.FL", "math.CO"]
+  msc2020: ["68Q45", "68Q70"]
+
+sources:
+  - title: "Least Upper Bounds on Minimal Terminal State Experiments for Two Classes of Sequential Machines"
+    authors:
+      - "Thomas N. Hibbard"
+    id: "doi:10.1145/321088.321098"
+    type: "paper"
+    location: "Journal of the ACM 8(4), 1961, pp. 601-612"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "other"
+    note: "The author died in 2016. The formalization was initiated by his son."
+  - title: "Gedanken-experiments on sequential machines"
+    authors:
+      - "Edward F. Moore"
+    type: "paper"
+    location: "Automata Studies, Annals of Mathematics Studies 34, 1956, pp. 129-153"
+    relationship: "background"
+    note: "Posed the problem and proved the upper bound n(n - 1)/2 for experiments on machines whose output depends only on the state. Hibbard notes, citing Mealy (1955), that this carries over to all machines with minor changes. Cited from Hibbard's paper."
+  - title: "On the length of the smallest uniform experiment which distinguishes the terminal states of a machine"
+    authors:
+      - "Seymour Ginsburg"
+    type: "paper"
+    location: "Journal of the ACM 5, 1958, pp. 266-280"
+    relationship: "background"
+    note: "Introduced the uniform problem. Hibbard quotes Lemma 1 from it. Cited from Hibbard's paper."
+  - title: "Solution of a problem from the theory of finite automata"
+    authors:
+      - "A. A. Karatsuba"
+    type: "paper"
+    location: "Uspekhi Matematicheskikh Nauk 15, 1960, pp. 157-159"
+    relationship: "background"
+    note: "First proved Theorem 2 for experiments that are not uniform, with essentially the same machine T, according to footnotes 2, 5 and 6 of Hibbard's paper. Those footnotes add that the proofs apply with minor changes to general machines but not to uniform experiments. Cited from Hibbard's paper."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorems 1 and 2, each for experiments and for uniform experiments, Lemmas 1, 4 and
+    5, and the remark after Theorem 1 about condition (i). Lemmas 2 and 3 are not
+    stated as in the paper: Lemma 2 is proved only for disjoint families, which is all
+    the proofs need, and Lemma 3 is replaced by a different counting argument. Not
+    formalized: the example
+    on page 604 and the exercise on page 609 about adding an input to the machine S.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude"
+      tool_setup: "AI agent writing Lean 4 with Mathlib in a Linux workspace"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Statements and proofs were written by the AI model from the text of the paper."
+
+fidelity:
+  divergences: >-
+    Statements: the states are Fin n in Theorems 1 and 2, and states and inputs of the
+    machine S are numbered from 0. Tapes may be empty, which the paper does not
+    consider; for k > 1 condition (i) rules them out. The maximum in Theorems 1 and 2
+    ranges over machines with finitely many inputs and outputs, as in the paper; the
+    existence theorems do not need this. Proofs: Lemma 1, which the paper quotes from
+    Ginsburg, is proved here. A family of disjoint sets is represented by a labelling
+    of the states, and the counting of Lemma 3 is replaced by relabelling one pair of
+    states at a time. The lower bounds use the machines of the paper, but the count of
+    the times m(i, j) is replaced by an induction on the tape. The machine T of
+    Theorem 2 has, for every n, one more input, which fixes every state: for n = 2 the
+    machine in the paper has no inputs and is not distinguished. In the proof of Lemma
+    3 the paper announces an induction for i < n(S) and uses it for i = n(S); the
+    argument covers that case.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were compared by an AI model with the scanned pages of the paper,
+    and a separate AI agent reviewed the project adversarially.
+    The formulas were checked independently of Lean for small machines by
+    scripts/brute_force.py. No independent human review of the Lean statements yet.
+
+alignment:
+  namespace: "Hibbard1961"
+  statements:
+    - source: "Lemma 1"
+      lean: "Hibbard1961.lemma1"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 4"
+      lean: "Hibbard1961.lemma4"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 5"
+      lean: "Hibbard1961.lemma5"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, upper bound, as existence of a uniform experiment"
+      lean: "Hibbard1961.theorem1_exists"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, experiments"
+      lean: "Hibbard1961.theorem1_experiment"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, uniform experiments"
+      lean: "Hibbard1961.theorem1_uniform"
+      module: "Solution"
+      status: "proved"
+    - source: "Section II, remark after Theorem 1 on condition (i)"
+      lean: "Hibbard1961.machineS_condition_i"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, upper bound, as existence of a uniform experiment"
+      lean: "Hibbard1961.theorem2_exists"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, experiments"
+      lean: "Hibbard1961.theorem2_experiment"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, uniform experiments"
+      lean: "Hibbard1961.theorem2_uniform"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean community. In memory of Thomas N. Hibbard (1929-2016)."

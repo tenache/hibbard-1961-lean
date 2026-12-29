@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Hibbard1961.lemma1",
+    "Hibbard1961.lemma4",
+    "Hibbard1961.lemma5",
+    "Hibbard1961.theorem1_exists",
+    "Hibbard1961.theorem1_experiment",
+    "Hibbard1961.theorem1_uniform",
+    "Hibbard1961.machineS_condition_i",
+    "Hibbard1961.theorem2_exists",
+    "Hibbard1961.theorem2_experiment",
+    "Hibbard1961.theorem2_uniform"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

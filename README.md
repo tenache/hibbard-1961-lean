@@ -32,7 +32,8 @@ on some sequence of inputs.
 ## Earlier work
 
 - Moore (1956) posed the problem and proved the upper bound `n(n - 1)/2` for
-  experiments.
+  experiments on machines whose output depends only on the state. The paper notes,
+  citing Mealy (1955), that this carries over to all machines with minor changes.
 - Ginsburg (1958) introduced the uniform problem.
 - Karatsuba (1960) was the first to obtain Theorem 2 for experiments that are not
   uniform. The paper says so in footnotes 2 and 5. It adds that his proofs carry over to
@@ -44,9 +45,12 @@ The statements follow the paper. The proofs use its strategy and its machines, w
 some steps done differently; `formalization.yaml` lists them. Two small points in the
 paper are handled there as well:
 
-- For `n = 2`, the machine `T` of the proof of Theorem 2 has no inputs. Here it has one
-  more input, which changes nothing.
+- For `n = 2`, the machine `T` of the proof of Theorem 2 has no inputs. Here `T` has,
+  for every `n`, one more input, which leaves every state fixed.
 - In Lemma 3, the induction is announced for `i < n(S)` but used for `i = n(S)`.
+
+Lemma 2 is proved only for disjoint families, which is all the proofs need. Lemma 3 is
+replaced by a different counting argument. Neither is stated here as in the paper.
 
 Not formalized: the example on page 604, and the exercise on page 609 about adding an
 input to the machine `S`.

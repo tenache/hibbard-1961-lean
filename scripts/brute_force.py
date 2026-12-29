@@ -2,7 +2,7 @@
 
 Lower bounds: the machines S and T of the paper (non-uniform for n <= 7, uniform for
 n <= 6). Upper bounds: every distinguished machine with 2 or 3 states, 1 or 2 inputs
-and up to n output symbols. Takes a few minutes.
+and up to n output symbols. Takes about a minute.
 """
 import itertools
 def split(M,B,a):

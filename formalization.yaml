@@ -39,7 +39,7 @@ sources:
     type: "paper"
     location: "Automata Studies, Annals of Mathematics Studies 34, 1956, pp. 129-153"
     relationship: "background"
-    note: "Posed the problem and proved the upper bound n(n - 1)/2 for experiments. Cited from Hibbard's paper."
+    note: "Posed the problem and proved the upper bound n(n - 1)/2 for experiments on machines whose output depends only on the state. Hibbard notes, citing Mealy (1955), that this carries over to all machines with minor changes. Cited from Hibbard's paper."
   - title: "On the length of the smallest uniform experiment which distinguishes the terminal states of a machine"
     authors:
       - "Seymour Ginsburg"
@@ -60,8 +60,10 @@ related_formalizations: []
 status:
   scope: >-
     Theorems 1 and 2, each for experiments and for uniform experiments, Lemmas 1, 4 and
-    5, and the remark after Theorem 1 about condition (i). Lemmas 2 and 3 are steps of
-    the proofs and are not among the compared statements. Not formalized: the example
+    5, and the remark after Theorem 1 about condition (i). Lemmas 2 and 3 are not
+    stated as in the paper: Lemma 2 is proved only for disjoint families, which is all
+    the proofs need, and Lemma 3 is replaced by a different counting argument. Not
+    formalized: the example
     on page 604 and the exercise on page 609 about adding an input to the machine S.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -85,22 +87,25 @@ fidelity:
   divergences: >-
     Statements: the states are Fin n in Theorems 1 and 2, and states and inputs of the
     machine S are numbered from 0. Tapes may be empty, which the paper does not
-    consider; for k > 1 condition (i) rules them out. The maximum in Theorems 1 and 2 ranges over machines with finitely many
-    inputs and outputs, as in the paper; the existence theorems do not need this.
-    Proofs: a family of disjoint sets is represented by a labelling of the states, and
-    the counting of Lemma 3 is replaced by relabelling one pair of states at a time.
-    The lower bounds use the machines of the paper, but the count of the times m(i, j)
-    is replaced by an induction on the tape. The machine T of Theorem 2 has one more
-    input, which fixes every state: for n = 2 the machine in the paper has no inputs
-    and is not distinguished. In the proof of Lemma 3 the paper announces an induction
-    for i < n(S) and uses it for i = n(S); the argument covers that case.
+    consider; for k > 1 condition (i) rules them out. The maximum in Theorems 1 and 2
+    ranges over machines with finitely many inputs and outputs, as in the paper; the
+    existence theorems do not need this. Proofs: Lemma 1, which the paper quotes from
+    Ginsburg, is proved here. A family of disjoint sets is represented by a labelling
+    of the states, and the counting of Lemma 3 is replaced by relabelling one pair of
+    states at a time. The lower bounds use the machines of the paper, but the count of
+    the times m(i, j) is replaced by an induction on the tape. The machine T of
+    Theorem 2 has, for every n, one more input, which fixes every state: for n = 2 the
+    machine in the paper has no inputs and is not distinguished. In the proof of Lemma
+    3 the paper announces an induction for i < n(S) and uses it for i = n(S); the
+    argument covers that case.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    The statements were compared by an AI model with the scanned pages of the paper.
+    The statements were compared by an AI model with the scanned pages of the paper,
+    and a separate AI agent reviewed the project adversarially.
     The formulas were checked independently of Lean for small machines by
     scripts/brute_force.py. No independent human review of the Lean statements yet.
 

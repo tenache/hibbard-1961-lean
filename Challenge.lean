@@ -13,6 +13,7 @@ two classes of sequential machines*, Journal of the ACM 8 (1961), 601-612.
 
 A machine with `n` states is in an unknown state of a known set of `k` states. An
 experiment applies inputs and observes outputs until the present state is known.
+Machines are assumed distinguished: any two states can be told apart by their outputs.
 The paper finds the largest length that a shortest experiment can need, for all
 machines (Theorem 1) and for machines whose output depends only on the state
 (Theorem 2), and shows that the value is the same when the whole input sequence

@@ -138,7 +138,7 @@ section Labels
 
 variable [Fintype Q] [DecidableEq Q]
 
-/-- Lemma 2: with fewer labels than states, a short tape separates two states with
+/-- Lemma 2, for disjoint families: with fewer labels than states, a short tape separates two states with
 the same label. -/
 theorem exists_separating (hM : M.Distinguished) (g : Q → Q)
     (hc : (univ.image g).card < Fintype.card Q) :
@@ -161,7 +161,7 @@ theorem exists_separating (hM : M.Distinguished) (g : Q → Q)
   rw [Nat.card_eq_fintype_card (α := {x : Q // x ∈ univ.image g}), Fintype.card_coe] at h2
   omega
 
-/-- The counting step (Lemma 3): identifying the pairs `(u x, v x)`, for `x` in `T`,
+/-- The counting step, in place of Lemma 3: identifying the pairs `(u x, v x)`, for `x` in `T`,
 loses at most one label for each element of `T`. -/
 theorem exists_labelling {X : Type*} [DecidableEq X] (T : Finset X) (u v : X → Q) :
     ∃ g : Q → Q, (∀ x ∈ T, g (u x) = g (v x)) ∧
